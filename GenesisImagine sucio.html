@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis Imagine</title><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#000;font-family:Montserrat,sans-serif;color:#e6e6e6;height:100vh;overflow:hidden}.main-container{position:relative;width:100%;height:100vh;display:flex;justify-content:center;align-items:center}.center-content{text-align:center;transition:opacity .8s ease,transform .8s ease}.center-content.hidden{opacity:0;transform:translateY(-30px);pointer-events:none}.center-logo{width:220px;height:auto;filter:drop-shadow(0 0 15px rgba(107, 107, 255, .4));animation:fadeIn 1.4s ease}.center-title{font-weight:700;font-size:1.8rem;color:#e6e6e6;margin-top:1rem;letter-spacing:1px;text-shadow:0 0 10px rgba(107,107,255,.3)}.minimal-btn{margin-top:1.5rem;background:0 0;border:1px solid #2c2c33;color:#e6e6e6;font-weight:600;font-size:1rem;padding:.7rem 1.8rem;border-radius:1.5rem;cursor:pointer;transition:all .25s ease;letter-spacing:.5px;box-shadow:0 0 8px rgba(107,107,255,.1);display:inline-flex;align-items:center;gap:.6rem}.minimal-btn:hover{background:#6b6bff15;border-color:#6b6bff;box-shadow:0 0 15px rgba(107,107,255,.3);transform:translateY(-2px);color:#6b6bff}.chat-area{position:absolute;top:50px;left:50%;transform:translateX(-50%);width:100%;max-width:700px;height:calc(100vh - 140px);padding:1rem 1rem 6rem;overflow-y:auto;display:none;flex-direction:column;justify-content:flex-start;align-items:flex-start;scroll-behavior:smooth}.chat-area.visible{display:flex;animation:fadeIn .8s ease}.message{margin-bottom:1.2rem;line-height:1.5;opacity:0;animation:fadeInUp .6s forwards}.message.user{background:#1a1a1d;padding:.9rem 1.2rem;border-radius:1rem;align-self:flex-end;width:fit-content;max-width:75%;box-shadow:0 0 10px rgba(107,107,255,.1)}.message.ai{margin-top:8px;padding-left:20px;max-width:75%;align-self:flex-start}.image-container{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.image-container img{max-width:100%;max-height:500px;height:auto;border-radius:10px;box-shadow:0 0 10px rgba(107,107,255,.2);object-fit:contain;animation:fadeInUp .6s ease}.chat-input-wrapper{width:100%;padding:1rem 0 .4rem;background:linear-gradient(to top,rgba(13,13,15,.95),rgba(13,13,15,0));display:flex;flex-direction:column;align-items:center;position:fixed;bottom:0;left:0}.chat-input-container{display:flex;align-items:center;background:#1a1a1d;border:1px solid #2c2c33;border-radius:2rem;padding:.5rem 1rem;width:100%;max-width:700px;box-shadow:0 0 12px rgba(107,107,255,.15);transition:all .25s ease}.chat-input-container:focus-within{border-color:#6b6bff;box-shadow:0 0 20px rgba(107,107,255,.25)}.chat-send-btn,.chat-upload-btn{background:0 0;border:none;color:#aaa;font-size:1.4rem;cursor:pointer;transition:.2s}.chat-send-btn:hover,.chat-upload-btn:hover{color:#6b6bff;transform:scale(1.1)}.chat-input{flex:1;background:0 0;border:none;color:#e6e6e6;font-size:1rem;padding:.6rem 1rem;outline:0;font-family:Montserrat,sans-serif}.send-icon{width:22px;height:22px;stroke-linecap:round;stroke-linejoin:round}.privacy-notice{margin-top:.6rem;font-size:.75rem;color:#888;max-width:700px;text-align:center;padding:0 1rem}.privacy-notice a{color:#6b6bff;text-decoration:underline;transition:color .2s}.privacy-notice a:hover{color:#8c8cff}@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.loader{display:flex;align-items:center;margin-top:12px;gap:5px}.bar{width:4px;height:20px;background:rgba(255,255,255,.5);border-radius:2px;animation:pulse 1s infinite}.bar:nth-child(2){height:30px;animation-delay:.2s}.bar:nth-child(3){animation-delay:.4s}@keyframes pulse{0%,100%{transform:scaleY(1);background:rgba(255,255,255,.5)}50%{transform:scaleY(1.6);background:#6b6bff}}.loading-text{color:#6b6bff;font-size:.95rem;font-weight:600;margin-top:8px}#feedback-popup{position:fixed;bottom:90px;right:20px;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#333;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.4);color:#fff;font-size:14px;font-weight:500;z-index:999;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}#feedback-popup.visible{opacity:1;transform:translateY(0);pointer-events:auto}#feedback-popup .fb-text{margin-right:4px}#feedback-popup .fb-btn{background:#4d4d4d;border:none;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s ease;color:#fff}#feedback-popup .fb-btn:hover{background:#5e5e5e;transform:scale(1.05)}#feedback-popup .close-btn{background:0 0;border:none;color:#999;cursor:pointer;font-size:16px;transition:color .2s}#feedback-popup .close-btn:hover{color:#ccc}#feedback-popup .fb-btn.liked{background:rgba(74,222,128,.6)}#feedback-popup .fb-btn.disliked{background:rgba(248,113,113,.6)}#feedback-popup svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#thankyou-popup{position:fixed;top:-80px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:14px 20px;background:#2a2a2a;border-radius:20px;box-shadow:0 6px 16px rgba(0,0,0,.35);color:#fff;font-size:14.5px;font-weight:600;z-index:1000;opacity:0;transition:top .5s cubic-bezier(.34,1.56,.64,1),opacity .5s ease;pointer-events:none;min-width:280px;max-width:380px}#thankyou-popup.visible{top:20px;opacity:1;pointer-events:auto}#thankyou-popup .tick-icon{width:22px;height:22px;stroke:#4ade80;stroke-width:2.8;fill:none;flex-shrink:0}#thankyou-popup .thankyou-main{color:#fff;font-weight:600;margin-bottom:2px}#thankyou-popup .thankyou-sub{color:#b0b0b0;font-size:13px;font-weight:500}</style></head><body><div class="main-container"><div class="center-content"><img src="https://i.postimg.cc/7YD9qnYy/CYBERSEGURIDAD-1-modified-removebg-preview-1.png" alt="Logo Génesis" class="center-logo"><h1 class="center-title"><span style="color:#e6e6e6;font-weight:700">Genesis </span><span style="background:linear-gradient(to right,#ff7d63,#fff763,#8cffb4,#8ccbff,#cda3ff,#ff80df,#ff7a7a);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Imagine</span></h1><button class="minimal-btn">Un astronauta en marte</button></div><div class="chat-area" id="chatArea"></div><div class="chat-input-wrapper"><div class="chat-input-container"><button class="chat-upload-btn" title="Subir archivo">+</button><input type="file" id="fileInput" style="display:none"> <input type="text" class="chat-input" placeholder="Escribe tu mensaje..."><button class="chat-send-btn" title="Enviar"><svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg></button></div><div class="privacy-notice">Al interactuar con Genesis aceptas nuestras<a href="#" target="_blank">políticas de privacidad</a>y<a href="#" target="_blank">cookies</a>.</div></div><div id="feedback-popup"><span class="fb-text">Are you satisfied with Grok's answer?</span><button class="fb-btn" data-value="1" title="Yes"><svg viewBox="0 0 24 24" fill="none"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-2.03l.42-9.94A2 2 0 0 0 19 9z"/></svg></button><button class="fb-btn" data-value="0" title="No"><svg viewBox="0 0 24 24" fill="none"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V3H5.72a2 2 0 0 0-2 1.7l-1 9.94A2 2 0 0 0 4.72 17z"/></svg></button><button class="close-btn">×</button></div><div id="thankyou-popup"><svg class="tick-icon" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg><div><div class="thankyou-main">¡Gracias por tus comentarios</div><div class="thankyou-sub">Nos ayuda a que Genesis sea mejor para ti</div></div></div></div><script>const centerContent = document.querySelector('.center-content');
+  const chatArea = document.getElementById('chatArea');
+  const sendBtn = document.querySelector('.chat-send-btn');
+  const chatInput = document.querySelector('.chat-input');
+  const feedbackPopup = document.getElementById('feedback-popup');
+  const thankyouPopup = document.getElementById('thankyou-popup');
+  let firstMessageSent = false;
+  let aiResponseCount = 0;
+
+  sendBtn.addEventListener('click', () => sendMessage());
+  chatInput.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
+
+  // Cerrar feedback popup
+  feedbackPopup.querySelector('.close-btn').onclick = () => {
+    feedbackPopup.classList.remove('visible');
+  };
+
+  // === ENVÍO DE FEEDBACK AL BACKEND ===
+  async function sendFeedbackToBackend(value) {
+    try {
+      const response = await fetch("http://127.0.0.1:5009/feedback", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          feedback: value === '1' ? 'like' : 'dislike',
+          response_index: aiResponseCount,
+          timestamp: new Date().toISOString()
+        })
+      });
+
+      if (!response.ok) {
+        console.error("Error al enviar feedback:", response.status);
+      }
+    } catch (err) {
+      console.error("Error de red al enviar feedback:", err);
+    }
+  }
+
+  // Fbck btn
+  feedbackPopup.querySelectorAll('.fb-btn').forEach(btn => {
+    btn.onclick = async () => {
+      const value = btn.dataset.value;
+
+      // Enviar al back
+      await sendFeedbackToBackend(value);
+
+      // Efecto visual
+      btn.classList.add(value === '1' ? 'liked' : 'disliked');
+
+      // Ocultar feedback suavemente
+      setTimeout(() => {
+        feedbackPopup.classList.remove('visible');
+      }, 400);
+
+      // Si es LIKE → mostrar Thank You
+      if (value === '1') {
+        showThankYou();
+      }
+    };
+  });
+
+  // Mostrar Thank You con animación elástica desde arriba
+  function showThankYou() {
+    thankyouPopup.classList.add('visible');
+    setTimeout(() => {
+      thankyouPopup.classList.remove('visible');
+    }, 3000);
+  }
+
+  // Lógica de frecuencia: primeros 4, luego cada 10, luego cada 20, y repite
+  function shouldShowFeedback(count) {
+    if (count <= 4) return true;
+    const intervals = [10, 20];
+    let current = 4;
+    let index = 0;
+    while (current < count) {
+      current += intervals[index];
+      index = (index + 1) % intervals.length;
+    }
+    return current === count;
+  }
+
+  async function sendMessage() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    if (!firstMessageSent) {
+      centerContent.classList.add('hidden');
+      chatArea.classList.add('visible');
+      firstMessageSent = true;
+    }
+
+    const userMsg = document.createElement('div');
+    userMsg.classList.add('message', 'user');
+    userMsg.textContent = text;
+    chatArea.appendChild(userMsg);
+    chatInput.value = '';
+    chatArea.scrollTop = chatArea.scrollHeight;
+
+    const aiMsg = document.createElement('div');
+    aiMsg.classList.add('message', 'ai');
+    aiMsg.innerHTML = `
+      <div class="loading-text"></div>
+      <div class="loader">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    `;
+    chatArea.appendChild(aiMsg);
+    chatArea.scrollTop = chatArea.scrollHeight;
+
+    const start = Date.now();
+
+    try {
+      const res = await fetch("http://127.0.0.1:5009/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: text })
+      });
+      const data = await res.json();
+
+      const elapsed = (Date.now() - start) / 1000;
+      const delay = Math.max(0, 12 - elapsed) * 1000;
+
+      setTimeout(() => {
+        aiMsg.innerHTML = '';
+        if (data.response && data.response.length > 0) {
+          const container = document.createElement('div');
+          container.classList.add('image-container');
+          data.response.forEach(url => {
+            const img = document.createElement('img');
+            img.src = url;
+            container.appendChild(img);
+          });
+          aiMsg.appendChild(container);
+        } else {
+          aiMsg.textContent = 'No se encontraron imágenes.';
+        }
+        chatArea.scrollTop = chatArea.scrollHeight;
+
+        // Incrementar y mostrar feedback si toca
+        aiResponseCount++;
+        if (shouldShowFeedback(aiResponseCount)) {
+          feedbackPopup.querySelectorAll('.fb-btn').forEach(b => b.classList.remove('liked', 'disliked'));
+          feedbackPopup.classList.add('visible');
+        }
+
+      }, delay);
+
+    } catch (err) {
+      setTimeout(() => {
+        aiMsg.innerHTML = 'Error al generar imagen.';
+        chatArea.scrollTop = chatArea.scrollHeight;
+
+        aiResponseCount++;
+        if (shouldShowFeedback(aiResponseCount)) {
+          feedbackPopup.querySelectorAll('.fb-btn').forEach(b => b.classList.remove('liked', 'disliked'));
+          feedbackPopup.classList.add('visible');
+        }
+      }, Math.max(0, 12 - (Date.now() - start) / 1000) * 1000);
+    }
+  }</script></body></html>>
